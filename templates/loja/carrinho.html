@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}Carrinho · Esquina do Pão{% endblock %}
+{% block conteudo %}
+<div class="container py-5">
+  <h1 class="mb-4">Seu carrinho</h1>
+  {% if qtd_carrinho %}
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="list-group">
+        {% for item in carrinho %}
+        <div class="list-group-item d-flex align-items-center gap-3 py-3">
+          <div class="flex-grow-1">
+            <strong>{{ item.produto.nome }}</strong><br>
+            <small class="text-muted">R$ {{ item.produto.preco|floatformat:2 }} / {{ item.produto.unidade }}</small>
+          </div>
+          <form method="post" action="{% url 'carrinho_adicionar' item.produto.id %}" class="d-flex gap-1">
+            {% csrf_token %}<input type="hidden" name="substituir" value="1">
+            <input type="number" name="quantidade" value="{{ item.quantidade }}" min="0" max="99" class="form-control form-control-sm" style="width:70px" onchange="this.form.submit()">
+          </form>
+          <strong style="width:90px" class="text-end">R$ {{ item.total|floatformat:2 }}</strong>
+          <form method="post" action="{% url 'carrinho_remover' item.produto.id %}">{% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger" title="Remover"><i class="bi bi-trash"></i></button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="resumo">
+        <div class="d-flex justify-content-between fs-5"><span>Subtotal</span><strong>R$ {{ carrinho.total|floatformat:2 }}</strong></div>
+        <small class="text-muted d-block mb-3">Entrega: + R$ 5,00 (retirada é grátis)</small>
+        <a href="{% url 'finalizar' %}" class="btn btn-padaria w-100 btn-lg">Agendar pedido</a>
+        <a href="{% url 'cardapio' %}" class="btn btn-link w-100 mt-1">Continuar comprando</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+    <p class="text-muted">Seu carrinho está vazio.</p>
+    <a href="{% url 'cardapio' %}" class="btn btn-padaria">Ver cardápio</a>
+  {% endif %}
+</div>
+{% endblock %}

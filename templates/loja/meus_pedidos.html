@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Meus pedidos · Esquina do Pão{% endblock %}
+{% block conteudo %}
+<div class="container py-5">
+  <h1 class="mb-4">Meus pedidos</h1>
+  {% for p in pedidos %}
+    <a href="{% url 'pedido_detalhe' p.pk %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3 mb-2 rounded border">
+      <div>
+        <strong>Pedido #{{ p.pk }}</strong> · {{ p.get_tipo_display }}<br>
+        <small class="text-muted">{{ p.horario|date:"d/m/Y H:i" }} · {{ p.itens.count }} item(ns)</small>
+      </div>
+      <div class="text-end">
+        <span class="status status-{{ p.status }}">{{ p.get_status_display }}</span><br>
+        <strong>R$ {{ p.total|floatformat:2 }}</strong>
+      </div>
+    </a>
+  {% empty %}
+    <p class="text-muted">Você ainda não fez pedidos.</p>
+    <a href="{% url 'cardapio' %}" class="btn btn-padaria">Fazer o primeiro</a>
+  {% endfor %}
+</div>
+{% endblock %}

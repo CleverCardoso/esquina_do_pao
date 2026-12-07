@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Criar conta · Esquina do Pão{% endblock %}
+{% block conteudo %}
+<div class="container py-5" style="max-width:460px">
+  <h1 class="mb-4">Criar conta</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label">{{ field.label }}</label>
+        <input type="{% if 'password' in field.name %}password{% elif field.name == 'email' %}email{% else %}text{% endif %}"
+               name="{{ field.html_name }}" value="{{ field.value|default_if_none:'' }}" class="form-control">
+        {% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+    {% endfor %}
+    <button class="btn btn-padaria w-100">Cadastrar</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}{{ produto.nome }} · Esquina do Pão{% endblock %}
+{% block conteudo %}
+<div class="container py-5">
+  <a href="{% url 'cardapio' %}" class="d-inline-block mb-3"><i class="bi bi-arrow-left"></i> Voltar ao cardápio</a>
+  <div class="row g-5">
+    <div class="col-md-6">
+      <div class="foto foto-grande">
+        {% if produto.foto %}<img src="{{ produto.foto }}" alt="{{ produto.nome }}">
+        {% else %}<span class="foto-vazia"><i class="bi bi-basket2"></i></span>{% endif %}
+      </div>
+    </div>
+    <div class="col-md-6">
+      <small class="text-uppercase categoria">{{ produto.categoria }}</small>
+      <h1>{{ produto.nome }}</h1>
+      <p class="preco fs-3">R$ {{ produto.preco|floatformat:2 }} <small>/ {{ produto.unidade }}</small></p>
+      <p>{{ produto.descricao|linebreaksbr }}</p>
+      {% if produto.sai_do_forno %}<p class="selo d-inline-block"><i class="bi bi-fire"></i> Sai do forno às {{ produto.sai_do_forno|time:"H:i" }}</p>{% endif %}
+      <form method="post" action="{% url 'carrinho_adicionar' produto.id %}" class="d-flex gap-2 mt-3" style="max-width:320px">
+        {% csrf_token %}
+        <input type="number" name="quantidade" value="1" min="1" max="99" class="form-control" style="width:90px">
+        <button class="btn btn-padaria flex-grow-1"><i class="bi bi-bag-plus"></i> Adicionar</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
